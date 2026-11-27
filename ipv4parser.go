@@ -17,9 +17,9 @@ type ipv4Parser struct{}
 // /proc/net/tcp pseudo-file into net.IP objects.
 func (*ipv4Parser) parseAddress(str string) (addr net.IP, err error) {
 	// IP Address is 32-bit hex string.
-	// On amd64 it is displayed as little endian, so flip the bytes.
+	// On amd64 and arm64 (in little endian mode, which is apparently by far the most common) it is displayed as little endian, so flip the bytes.
 	// TODO: Does the endianess change depending on the arch?
-	// For now the package will panic if used on non-amd64.
+	// For now the package will panic if used on non-amd64 or non-arm64.
 	if len(str) != nibblesInIPv4Address {
 		return nil, fmt.Errorf("incorrect string length for IPv4 address: %d", len(str))
 	}

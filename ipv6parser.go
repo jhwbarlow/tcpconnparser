@@ -20,14 +20,14 @@ type ipv6Parser struct{}
 // /proc/net/tcp6 pseudo-file into net.IP objects.
 func (*ipv6Parser) parseAddress(str string) (addr net.IP, err error) {
 	// IP Address is 128-bit hex string.
-	// On amd64 it is displayed as a big-endian "array" of little endian
+	// On amd64 and arm64 (in little endian mode, which is apparently by far the most common) it is displayed as a big-endian "array" of little endian
 	// 32-bit words, so flip the bytes in each word, but do not flip the
 	// ordering of the words. e.g. ::1 is displayed as:
 	// 00000000000000000000000001000000
 	// As 32-bit words:
 	// 00000000 00000000 00000000 01000000
 	// TODO: Does the endianess change depending on the arch?
-	// For now the package will panic if used on non-amd64.
+	// For now the package will panic if used on non-amd64 or non-arm64.
 	if len(str) != nibblesInIPv6Address {
 		return nil, fmt.Errorf("incorrect string length for IPv6 address: %d", len(str))
 	}

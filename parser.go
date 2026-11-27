@@ -48,8 +48,8 @@ const (
 
 // Init will panic if this package is used on a non-x86 family architecture.
 func init() {
-	if !(runtime.GOARCH == "amd64" || runtime.GOARCH == "386") {
-		panic(errors.New("some parsing may depend on processor endianess - currently only tested on amd64"))
+	if !(runtime.GOARCH == "amd64" || runtime.GOARCH == "386" || runtime.GOARCH == "arm64") {
+		panic(errors.New("some parsing may depend on processor endianess - currently only tested on amd64 and arm64"))
 	}
 }
 
@@ -201,9 +201,9 @@ func parseAddress(str string, ipParser ipParser) (addr net.IP, port uint16, err 
 	}
 
 	// Port is 16-bit hex string.
-	// On amd64, displayed big endian, in contrast to the IP address.
+	// On amd64 and arm64, displayed big endian, in contrast to the IP address.
 	// TODO: Does the endianess change depending on the arch?
-	// For now the package will panic if used on non-amd64.
+	// For now the package will panic if used on non-amd64 or non-arm64.
 	uint64Port, err := strconv.ParseUint(subFields[subIndexPort], 16, 16)
 	if err != nil {
 		return nil, 0, fmt.Errorf("unable to parse port %q as integer: %w",
